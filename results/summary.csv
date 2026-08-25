@@ -1,0 +1,4 @@
+configuration,top1_accuracy,top3_accuracy
+baseline,0.5,0.8333333333333334
+logic,1.0,1.0
+temporal,1.0,1.0

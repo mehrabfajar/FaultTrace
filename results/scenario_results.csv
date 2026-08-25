@@ -1,0 +1,19 @@
+scenario_id,configuration,true_cause,predicted_top1,top1_correct,top3_correct
+S01,baseline,Safety-device / safety-relay path issue,Axis-reference / axis-ready issue,0,1
+S01,logic,Safety-device / safety-relay path issue,Safety-device / safety-relay path issue,1,1
+S01,temporal,Safety-device / safety-relay path issue,Safety-device / safety-relay path issue,1,1
+S02,baseline,Spindle / drive-ready issue,Axis-reference / axis-ready issue,0,0
+S02,logic,Spindle / drive-ready issue,Spindle / drive-ready issue,1,1
+S02,temporal,Spindle / drive-ready issue,Spindle / drive-ready issue,1,1
+S03,baseline,Axis-reference / axis-ready issue,Axis-reference / axis-ready issue,1,1
+S03,logic,Axis-reference / axis-ready issue,Axis-reference / axis-ready issue,1,1
+S03,temporal,Axis-reference / axis-ready issue,Axis-reference / axis-ready issue,1,1
+S04,baseline,Coolant or lubrication subsystem issue,Coolant or lubrication subsystem issue,1,1
+S04,logic,Coolant or lubrication subsystem issue,Coolant or lubrication subsystem issue,1,1
+S04,temporal,Coolant or lubrication subsystem issue,Coolant or lubrication subsystem issue,1,1
+S05,baseline,Network / remote-I/O communication issue,Axis-reference / axis-ready issue,0,1
+S05,logic,Network / remote-I/O communication issue,Network / remote-I/O communication issue,1,1
+S05,temporal,Network / remote-I/O communication issue,Network / remote-I/O communication issue,1,1
+S06,baseline,Coolant or lubrication subsystem issue,Coolant or lubrication subsystem issue,1,1
+S06,logic,Coolant or lubrication subsystem issue,Coolant or lubrication subsystem issue,1,1
+S06,temporal,Coolant or lubrication subsystem issue,Coolant or lubrication subsystem issue,1,1

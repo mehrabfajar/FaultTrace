@@ -1,0 +1,32 @@
+{
+  "Safety-device / safety-relay path issue": {
+    "alarm_codes": ["cycle_inhibited", "machine_not_ready"],
+    "blocking_signals": ["safety_door_closed", "safety_reset_done", "e_stop_ok"],
+    "event_patterns": [["safety_door_opened", "cycle_start_requested", "cycle_inhibited"]],
+    "next_check": "Inspect the door interlock, emergency-stop chain, and safety-relay reset status."
+  },
+  "Spindle / drive-ready issue": {
+    "alarm_codes": ["cycle_inhibited", "spindle_start_inhibited"],
+    "blocking_signals": ["spindle_ready"],
+    "event_patterns": [["spindle_drive_warning", "spindle_ready_lost", "cycle_inhibited"]],
+    "next_check": "Inspect spindle-drive ready feedback and the drive diagnostic code."
+  },
+  "Axis-reference / axis-ready issue": {
+    "alarm_codes": ["cycle_inhibited", "axis_motion_inhibited"],
+    "blocking_signals": ["axis_x_ready", "axis_y_ready", "axis_z_ready"],
+    "event_patterns": [["axis_y_reference_lost", "motion_request_received", "axis_motion_inhibited"]],
+    "next_check": "Check axis reference and servo-ready feedback, then inspect drive diagnostics."
+  },
+  "Coolant or lubrication subsystem issue": {
+    "alarm_codes": ["spindle_start_inhibited", "machine_not_ready"],
+    "blocking_signals": ["coolant_flow_ok", "lubrication_ok"],
+    "event_patterns": [["coolant_flow_decreasing", "coolant_warning", "spindle_start_inhibited"], ["lubrication_pressure_low", "lubrication_warning", "machine_not_ready"]],
+    "next_check": "Check coolant/lubricant level, pump feedback, and the relevant flow or pressure sensor."
+  },
+  "Network / remote-I/O communication issue": {
+    "alarm_codes": ["cycle_inhibited", "machine_not_ready"],
+    "blocking_signals": ["network_io_ok"],
+    "event_patterns": [["remote_io_timeout", "network_io_lost", "cycle_inhibited"]],
+    "next_check": "Check remote-I/O node status, fieldbus indicators, and communication diagnostics."
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01", "hmi_message": "Machine cycle inhibited", "alarm_code": "cycle_inhibited", "target_output": "cycle_enable",
+    "signals": {"safety_door_closed": false, "safety_reset_done": true, "e_stop_ok": true, "spindle_ready": true, "axis_x_ready": true, "axis_y_ready": true, "axis_z_ready": true, "tool_clamp_ok": true, "coolant_flow_ok": true, "lubrication_ok": true, "hydraulic_pressure_ok": true, "network_io_ok": true},
+    "events": ["safety_door_opened", "cycle_start_requested", "cycle_inhibited"],
+    "true_cause": "Safety-device / safety-relay path issue", "next_check": "Inspect the door interlock state and safety-relay reset path; verify physically before replacement."
+  },
+  {
+    "id": "S02", "hmi_message": "Machine cycle inhibited", "alarm_code": "cycle_inhibited", "target_output": "cycle_enable",
+    "signals": {"safety_door_closed": true, "safety_reset_done": true, "e_stop_ok": true, "spindle_ready": false, "axis_x_ready": true, "axis_y_ready": true, "axis_z_ready": true, "tool_clamp_ok": true, "coolant_flow_ok": true, "lubrication_ok": true, "hydraulic_pressure_ok": true, "network_io_ok": true},
+    "events": ["spindle_drive_warning", "spindle_ready_lost", "cycle_start_requested", "cycle_inhibited"],
+    "true_cause": "Spindle / drive-ready issue", "next_check": "Inspect the spindle-drive ready feedback and drive diagnostic code."
+  },
+  {
+    "id": "S03", "hmi_message": "Axis motion inhibited", "alarm_code": "axis_motion_inhibited", "target_output": "axis_motion_enable",
+    "signals": {"safety_door_closed": true, "safety_reset_done": true, "e_stop_ok": true, "spindle_ready": true, "axis_x_ready": true, "axis_y_ready": false, "axis_z_ready": true, "tool_clamp_ok": true, "coolant_flow_ok": true, "lubrication_ok": true, "hydraulic_pressure_ok": true, "network_io_ok": true},
+    "events": ["axis_y_reference_lost", "motion_request_received", "axis_motion_inhibited"],
+    "true_cause": "Axis-reference / axis-ready issue", "next_check": "Check Y-axis reference status, servo-ready feedback, and the drive's local diagnostics."
+  },
+  {
+    "id": "S04", "hmi_message": "Spindle start inhibited", "alarm_code": "spindle_start_inhibited", "target_output": "spindle_start_enable",
+    "signals": {"safety_door_closed": true, "safety_reset_done": true, "e_stop_ok": true, "spindle_ready": true, "axis_x_ready": true, "axis_y_ready": true, "axis_z_ready": true, "tool_clamp_ok": true, "coolant_flow_ok": false, "lubrication_ok": true, "hydraulic_pressure_ok": true, "network_io_ok": true},
+    "events": ["coolant_flow_decreasing", "coolant_warning", "spindle_start_requested", "spindle_start_inhibited"],
+    "true_cause": "Coolant or lubrication subsystem issue", "next_check": "Check coolant pump feedback, coolant level, and flow-sensor input."
+  },
+  {
+    "id": "S05", "hmi_message": "Machine cycle inhibited", "alarm_code": "cycle_inhibited", "target_output": "cycle_enable",
+    "signals": {"safety_door_closed": true, "safety_reset_done": true, "e_stop_ok": true, "spindle_ready": true, "axis_x_ready": true, "axis_y_ready": true, "axis_z_ready": true, "tool_clamp_ok": true, "coolant_flow_ok": true, "lubrication_ok": true, "hydraulic_pressure_ok": true, "network_io_ok": false},
+    "events": ["remote_io_timeout", "network_io_lost", "cycle_start_requested", "cycle_inhibited"],
+    "true_cause": "Network / remote-I/O communication issue", "next_check": "Check remote-I/O node status, fieldbus link indicators, and communication diagnostics."
+  },
+  {
+    "id": "S06", "hmi_message": "Machine not ready", "alarm_code": "machine_not_ready", "target_output": "machine_ready",
+    "signals": {"safety_door_closed": true, "safety_reset_done": true, "e_stop_ok": true, "spindle_ready": true, "axis_x_ready": true, "axis_y_ready": true, "axis_z_ready": true, "tool_clamp_ok": true, "coolant_flow_ok": true, "lubrication_ok": false, "hydraulic_pressure_ok": true, "network_io_ok": true},
+    "events": ["lubrication_pressure_low", "lubrication_warning", "ready_request_received", "machine_not_ready"],
+    "true_cause": "Coolant or lubrication subsystem issue", "next_check": "Check lubricant level, pump feedback, pressure switch, and visible leaks."
+  }
+]

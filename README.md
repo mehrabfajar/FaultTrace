@@ -44,7 +44,7 @@ Uses everything from Logic-aware plus a short recent event sequence. Recent even
 
 The fictional machine is inspired only by common CNC and machining-center subsystems: a safety system, spindle/drive, X/Y/Z axes, tool clamp, coolant, lubrication, hydraulic pressure, and remote I/O/network.
 
-It is not based on a specific manufacturer. The project contains no confidential data, no real PAMA or BLM machine data, and no real PLC code.
+It is not based on a specific manufacturer.
 
 ## How It Works
 

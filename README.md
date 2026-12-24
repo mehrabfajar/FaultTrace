@@ -2,7 +2,7 @@
 
 ## Explainable Root-Cause Diagnosis for PLC-Controlled Industrial Machinery
 
-FaultTrace is a small synthetic research prototype that investigates whether PLC dependency logic, current machine signals, and limited recent-event evidence can improve explainable root-cause ranking compared with using only an operator-facing HMI alarm.
+FaultTrace is a small research prototype. It tests whether PLC logic, machine signals and recent events can point to the cause of a fault better than an HMI alarm alone.
 
 > Research prototype only · Synthetic machine · No real PLC or machine connection · Diagnostic hypotheses require human verification
 
@@ -28,7 +28,7 @@ Uses the HMI alarm, current machine signals, and PLC dependency rules. It identi
 
 ### Logic + temporal
 
-Uses everything from Logic-aware plus a short recent event sequence. Recent event order is supporting evidence only and does not prove a physical root cause.
+Uses everything from Logic-aware plus a short recent event sequence as supporting evidence.
 
 | Configuration | HMI | Signals | PLC dependencies | Recent events |
 |---|:---:|:---:|:---:|:---:|
@@ -67,7 +67,7 @@ These weights are fixed research choices, not learned parameters.
 
 ## Example
 
-In **S04 — Spindle start inhibited**, `coolant_flow_ok = FALSE` while the other relevant conditions remain satisfied. Logic-aware identifies `coolant_flow_ok` as the blocking condition, making the coolant/lubrication subsystem the strongest diagnostic direction. In temporal mode, a coolant-flow decrease followed by a warning provides additional supporting evidence. This ranking does not prove the physical root cause; a human must verify it.
+In **S04 (Spindle start inhibited)**, `coolant_flow_ok = FALSE` while the other relevant conditions remain satisfied. Logic-aware identifies `coolant_flow_ok` as the blocking condition, making the coolant/lubrication subsystem the strongest diagnostic direction. In temporal mode, a coolant-flow decrease followed by a warning supports the same direction. A person still has to confirm the physical cause.
 
 ## Evaluation
 
@@ -77,13 +77,13 @@ In **S04 — Spindle start inhibited**, `coolant_flow_ok = FALSE` while the othe
 | Logic-aware | 100.0% | 100.0% |
 | Logic + temporal | 100.0% | 100.0% |
 
-Only six synthetic hand-authored scenarios were evaluated. The 100% result applies only to these six controlled scenarios: PLC dependency logic already resolved all six cases. Temporal evidence increased supporting evidence in applicable cases but did not improve ranking accuracy. These results do not establish industrial validity or generalization.
+The 100% result applies only to six synthetic scenarios written by hand. It does not show how the method would perform on a real machine.
 
 ![Top-1 accuracy across six synthetic evaluation scenarios](docs/figures/evaluation-summary.svg)
 
 ## Main Finding
 
-The prototype suggests that explicit PLC dependency information can be much more informative than an HMI alarm alone for these controlled cases. The temporal layer did not improve classification accuracy because the simple logic already resolved the faults, but it provided additional evidence about how the fault developed.
+In these cases, the PLC rules gave much more information than the HMI alarm alone. Recent events did not improve the accuracy, because the rules had already solved the faults, but they showed how each fault developed.
 
 ## Limitations
 
@@ -97,7 +97,7 @@ The prototype suggests that explicit PLC dependency information can be much more
 
 ## Future Research
 
-Future work could investigate real IEC 61131-3 PLC programs, larger dependency graphs, richer event logs, temporal reasoning, causal diagnosis, uncertainty estimation, automated diagnostic tests, operator validation, and industrial validation. None of these are implemented here.
+Future work could investigate real IEC 61131-3 PLC programs, larger dependency graphs, richer event logs, temporal reasoning, causal diagnosis, uncertainty estimation, automated diagnostic tests, operator validation, and industrial validation.
 
 ## Run Locally
 
